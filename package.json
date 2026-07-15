@@ -1,0 +1,62 @@
+{
+  "name": "@codemorf/ecomarket-store-sdk",
+  "version": "1.0.0",
+  "description": "SDK oficial EcoMarket Store API — sucursales, productos, digital, alquiler y pagos Azul (Manager).",
+  "license": "MIT",
+  "author": "CodeMorf / EcoMarket",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeMorf/ecomarket-store-sdk.git"
+  },
+  "homepage": "https://github.com/CodeMorf/ecomarket-store-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/CodeMorf/ecomarket-store-sdk/issues"
+  },
+  "keywords": [
+    "ecomarket",
+    "store",
+    "sdk",
+    "azul",
+    "rental",
+    "marketplace",
+    "dominican-republic"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "ecomarket": {
+    "apiDocsVersion": "2.0.0",
+    "defaultBaseUrl": "https://manager.ecomarket.uno/api",
+    "openapiUrl": "https://manager.ecomarket.uno/docs/store/api/openai.json",
+    "integrationJsonUrl": "https://manager.ecomarket.uno/api/system-updates/store-integration"
+  }
+}
